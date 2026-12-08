@@ -5,13 +5,17 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "agent-assurance-gateway"
 version = "0.1.0"
-description = "Deny-by-default tool policy with a hash-chained decision log, a tool-output injection scanner, and a deterministic eval harness for AI agents"
+description = "Deny-by-default tool policy, a tool-output injection scanner, a deterministic eval harness, and a stdio MCP policy proxy with a signed audit log for AI agents"
 readme = "README.md"
 license = {text = "MIT"}
 requires-python = ">=3.10"
 dependencies = [
     "pydantic>=2.6",
 ]
+
+[project.scripts]
+aag-mcp-proxy = "aag.mcp_proxy:cli"
+aag-audit = "aag.audit_log:main"
 
 [project.optional-dependencies]
 dev = ["pytest>=8", "ruff>=0.5", "pip-audit>=2.7"]

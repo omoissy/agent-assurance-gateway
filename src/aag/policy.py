@@ -24,9 +24,14 @@ class PolicyGateway:
         self.allowlist = set(allowlist)
         self.log: list[DecisionRecord] = []
 
-    def authorize(self, agent_id: str, tool_name: str) -> DecisionRecord:
+    def decide(self, tool_name: str) -> tuple[bool, str]:
+        """Exact-match allowlist decision without recording it."""
         allowed = tool_name in self.allowlist
         reason = "allowed" if allowed else f"denied: tool '{tool_name}' not in allowlist"
+        return allowed, reason
+
+    def authorize(self, agent_id: str, tool_name: str) -> DecisionRecord:
+        allowed, reason = self.decide(tool_name)
         prev = self.log[-1].record_hash if self.log else "0" * 64
         ts = datetime.now(timezone.utc).isoformat()
         body = json.dumps({"ts": ts, "agent": agent_id, "tool": tool_name, "allowed": allowed, "prev": prev}, sort_keys=True)
