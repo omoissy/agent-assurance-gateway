@@ -5,12 +5,11 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "agent-assurance-gateway"
 version = "0.1.0"
-description = "Security gateway, MCP tool/response scanner, hash-chained audit log, and deterministic eval harness for AI agents"
+description = "Deny-by-default tool policy with a hash-chained decision log, a tool-output injection scanner, and a deterministic eval harness for AI agents"
 readme = "README.md"
 license = {text = "MIT"}
 requires-python = ">=3.10"
 dependencies = [
-    "fastapi>=0.110",
     "pydantic>=2.6",
 ]
 
