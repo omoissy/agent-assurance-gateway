@@ -161,7 +161,8 @@ class SignedAuditLog:
         self._seq = 0
         self._prev = GENESIS_HASH
         if self.path.exists() and self.path.stat().st_size > 0:
-            result = verify_log(self.path, key, allow_unsigned=key is None)
+            unsigned_mode = key is None
+            result = verify_log(self.path, key, allow_unsigned=unsigned_mode)
             if not result.ok:
                 raise AuditLogCorruptError(f"existing audit log failed verification: {result.error}")
             self._seq = result.records

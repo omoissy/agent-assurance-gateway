@@ -1,0 +1,2 @@
+# False positive: generic-api-key matched a function call (verify_log(..., allow_unsigned=key is None)), not a secret.
+9c13c9559fdd01f6fff8f1a8f71a380cab09d3a7:src/aag/audit_log.py:generic-api-key:164
